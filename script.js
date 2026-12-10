@@ -10,7 +10,7 @@ const catalog={
 };
 const seed=terms.flatMap(term=>(catalog[term]||[]).map((name,i)=>({id:term+"-"+i,term,name,exam1:"",exam2:"",perf1:"",perf2:"",perf3:"",weights:[30,30,20,10,10],students:"",rank:""})));
 let subjects=load(),editingId=null;
-function load(){try{const data=JSON.parse(localStorage.getItem(KEY)||"null");return Array.isArray(data)&&data.length?data:seed.map(s=>({...s}))}catch{return seed.map(s=>({...s}))}}
+function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(saved)&&saved.length)return saved;const old=JSON.parse(localStorage.getItem("score-calculator-subjects-v2")||"null");if(Array.isArray(old)&&old.length){const merged=seed.map(s=>{const match=old.find(x=>x.term===s.term&&x.name===s.name);return match?{...s,...match}:s});const extras=old.filter(x=>!seed.some(s=>s.term===x.term&&s.name===x.name));return [...merged,...extras]}return seed.map(s=>({...s}))}catch{return seed.map(s=>({...s}))}}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(subjects))}catch{alert("브라우저 저장 공간을 사용할 수 없어. JSON 백업을 이용해줘.")}}
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const n=v=>v===""||v===null||v===undefined?null:Number(v);
