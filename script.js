@@ -65,6 +65,20 @@ document.querySelector("#export-btn").addEventListener("click",()=>{
  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"과목별 성적");XLSX.utils.book_append_sheet(wb,guide,"계산 기준");XLSX.writeFile(wb,"원점수_계산기_성적표.xlsx");
 });
 document.querySelector("#menu-btn").addEventListener("click",()=>alert("과목과 점수는 현재 기기에 자동 저장돼. 상단 다운로드 버튼으로 엑셀 성적표를 저장할 수 있어."));
+async function applyWeightConfig(){
+ try{
+  const response=await fetch("./weights.json?v=1",{cache:"no-store"});
+  if(!response.ok)throw new Error("weights.json load failed");
+  const config=await response.json();
+  subjects=subjects.map(subject=>{
+   const item=config[subject.term]?.[subject.name];
+   if(!item)return subject;
+   return {...subject,weights:{written:item.written??null,performance:[0,1,2,3].map(i=>item.performance?.[i]??null)}};
+  });
+  persist();render();
+ }catch(error){console.warn("반영 비율 관리 파일을 불러오지 못했어.",error)}
+}
+applyWeightConfig();
 render();
 // iOS Safari에서 두 손가락 확대 동작 차단
  document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});
