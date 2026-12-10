@@ -55,8 +55,16 @@ document.querySelector("#search-toggle").addEventListener("click",()=>{const w=d
 document.querySelector("#search").addEventListener("input",render);
 document.querySelector("#sort-btn").addEventListener("click",()=>{subjects.sort((a,b)=>terms.indexOf(a.term)-terms.indexOf(b.term)||String(a.name).localeCompare(String(b.name),"ko"));persist();render()});
 document.querySelector("#filter-btn").addEventListener("click",()=>{document.querySelector("#search-wrap").hidden=false;document.querySelector("#search").focus()});
-document.querySelector("#export-btn").addEventListener("click",()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(subjects,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download="원점수-계산기-백업.json";a.click();URL.revokeObjectURL(u)});
-document.querySelector("#menu-btn").addEventListener("click",()=>alert("과목과 점수는 현재 기기에 자동 저장돼. 상단 백업 버튼으로 JSON 파일을 저장할 수 있어."));
+document.querySelector("#export-btn").addEventListener("click",()=>{
+ if(!window.XLSX){alert("엑셀 파일 기능을 불러오지 못했어. 인터넷 연결을 확인하고 다시 눌러줘.");return}
+ const headers=["학년/학기","과목명","1차 지필 점수","2차 지필 점수","지필 반영 비율(각)","수행평가 1 점수","수행평가 1 비율","수행평가 2 점수","수행평가 2 비율","수행평가 3 점수","수행평가 3 비율","수행평가 4 점수","수행평가 4 비율","합계","원점수","성취도","수강자 수","석차","등급"];
+ const rows=[["원점수 계산기 성적표"],["내 과목별 평가 점수와 계산 결과"],[],headers];
+ terms.forEach(term=>subjects.filter(s=>s.term===term).forEach(s=>{const c=calculate(s),w=s.weights||{},p=w.performance||[];rows.push([s.term,s.name,s.exam1,s.exam2,w.written??"",s.perf1,p[0]??"",s.perf2,p[1]??"",s.perf3,p[2]??"",s.perf4,p[3]??"",c.total==="—"?"":Number(c.total),c.raw==="—"?"":c.raw,c.achievement==="—"?"":c.achievement,s.students,s.rank,c.grade==="—"?"":c.grade])}));
+ const ws=XLSX.utils.aoa_to_sheet(rows);ws["!cols"]=[{wch:15},{wch:20},{wch:13},{wch:13},{wch:15},{wch:15},{wch:14},{wch:15},{wch:14},{wch:15},{wch:14},{wch:15},{wch:14},{wch:10},{wch:10},{wch:10},{wch:12},{wch:10},{wch:8}];ws["!autofilter"]={ref:"A4:S"+rows.length};ws["!freeze"]={xSplit:2,ySplit:4};
+ const guide=XLSX.utils.aoa_to_sheet([["원점수 계산기 사용 안내"],["항목","설명"],["합계","평가 점수 × 반영 비율을 합산한 값. 소수점 첫째 자리까지 표시."],["원점수","합계를 반올림한 정수."],["성취도","원점수 기준 A(90 이상), B(80 이상), C(70 이상), D(60 이상), E(60 미만)."],["등급","수강자 수 대비 석차 기준 5등급: 누적 10%, 34%, 66%, 90% 경계."],["지필 반영 비율","입력한 비율은 1차 지필과 2차 지필 각각에 적용."],["수행평가","수행평가 1~4의 점수와 반영 비율을 각각 기록."],["참고","평가 점수와 반영 비율이 비어 있는 항목은 계산에서 제외. 학교의 공식 성적 산출 기준과 다를 수 있음."]]);guide["!cols"]=[{wch:20},{wch:100}];
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"과목별 성적");XLSX.utils.book_append_sheet(wb,guide,"계산 기준");XLSX.writeFile(wb,"원점수_계산기_성적표.xlsx");
+});
+document.querySelector("#menu-btn").addEventListener("click",()=>alert("과목과 점수는 현재 기기에 자동 저장돼. 상단 다운로드 버튼으로 엑셀 성적표를 저장할 수 있어."));
 render();
 // iOS Safari에서 두 손가락 확대 동작 차단
  document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});
