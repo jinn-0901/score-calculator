@@ -4,3 +4,5 @@
 html,body{touch-action:pan-x pan-y} 
 
 .term-average{font-size:11px;color:#d7c1ad;white-space:nowrap}
+
+.download-btn{width:36px;height:34px;display:grid;place-items:center;border:1px solid #72543f;border-radius:9px;background:#30261f;color:#e8c29a;font-size:17px;cursor:pointer;box-shadow:0 2px 8px #0003;transition:background .15s,border-color .15s}.download-btn:hover{background:#403126;border-color:#a77b58}.download-btn:active{transform:translateY(1px)}
