@@ -1,0 +1,335 @@
+{
+  "_설명": "과목별 평가 반영 비율 관리 파일. 숫자는 퍼센트(%)이며 지필은 1차·2차 각각에 적용. null은 Notion에 값이 없거나 아직 미설정인 항목.",
+  "1학년/1학기": {
+    "공통국어1": {
+      "written": 30,
+      "performance": [
+        20,
+        20,
+        null,
+        null
+      ]
+    },
+    "공통영어1": {
+      "written": 30,
+      "performance": [
+        15,
+        15,
+        10,
+        null
+      ]
+    },
+    "공통수학1": {
+      "written": 25,
+      "performance": [
+        20,
+        20,
+        10,
+        null
+      ]
+    },
+    "통합사회1": {
+      "written": 30,
+      "performance": [
+        20,
+        20,
+        null,
+        null
+      ]
+    },
+    "한국사1": {
+      "written": 30,
+      "performance": [
+        20,
+        20,
+        null,
+        null
+      ]
+    },
+    "통합과학1": {
+      "written": 25,
+      "performance": [
+        20,
+        15,
+        15,
+        null
+      ]
+    },
+    "과학탐구실험1": {
+      "written": null,
+      "performance": [
+        25,
+        25,
+        25,
+        25
+      ]
+    },
+    "음악": {
+      "written": null,
+      "performance": [
+        40,
+        30,
+        30,
+        null
+      ]
+    },
+    "스포츠 문화": {
+      "written": 20,
+      "performance": [
+        30,
+        30,
+        20,
+        null
+      ]
+    }
+  },
+  "1학년/2학기": {
+    "공통국어2": {
+      "written": 30,
+      "performance": [
+        20,
+        20,
+        null,
+        null
+      ]
+    },
+    "공통영어2": {
+      "written": 30,
+      "performance": [
+        20,
+        20,
+        null,
+        null
+      ]
+    },
+    "공통수학2": {
+      "written": 30,
+      "performance": [
+        20,
+        20,
+        null,
+        null
+      ]
+    },
+    "통합사회2": {
+      "written": 30,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "한국사2": {
+      "written": 30,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "통합과학2": {
+      "written": 25,
+      "performance": [
+        20,
+        20,
+        10,
+        null
+      ]
+    },
+    "과학탐구실험2": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "체육1": {
+      "written": 25,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "음악 감상과 비평": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "정보": {
+      "written": 60,
+      "performance": [
+        20,
+        20,
+        null,
+        null
+      ]
+    }
+  },
+  "2학년/1학기": {
+    "문학": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "대수": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "영어 I": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "체육2": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "물리학": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "화학": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "생명과학": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "일본어": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "음악 연주와 창작": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "2학년/2학기": {
+    "미적분 I": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "영어 독해와 작문": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "스포츠 과학": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "기하": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "역학과 에너지": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "물질과 에너지": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "세포와 물질대사": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "일본어 회화": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  }
+}
