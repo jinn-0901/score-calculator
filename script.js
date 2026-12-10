@@ -58,3 +58,7 @@ document.querySelector("#filter-btn").addEventListener("click",()=>{document.que
 document.querySelector("#export-btn").addEventListener("click",()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(subjects,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download="원점수-계산기-백업.json";a.click();URL.revokeObjectURL(u)});
 document.querySelector("#menu-btn").addEventListener("click",()=>alert("과목과 점수는 현재 기기에 자동 저장돼. 상단 백업 버튼으로 JSON 파일을 저장할 수 있어."));
 render();
+// iOS Safari에서 두 손가락 확대 동작 차단
+ document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});
+ document.addEventListener("gesturechange",e=>e.preventDefault(),{passive:false});
+ document.addEventListener("touchmove",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
