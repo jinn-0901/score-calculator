@@ -1,8 +1,52 @@
-<!doctype html><html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f7f8fc"><meta name="description" content="지필평가와 수행평가 원점수 계산기"><title>원점수 계산기</title><link rel="stylesheet" href="style.css"></head><body><main class="app">
-<header class="top"><div class="brand"><span class="brand-mark">S</span><span>STUDY TOOLS</span></div><span class="version">SCORE CALCULATOR</span></header>
-<section class="intro"><p class="eyebrow">MY STUDY · SCORE</p><h1>원점수 계산기<span>.</span></h1><p class="sub">지필평가와 수행평가 점수를 입력하면<br>반영 비율에 맞춰 원점수를 계산해 줘.</p></section>
-<section class="panel"><div class="section-head"><div><p class="step">01 / SUBJECT</p><h2>과목 정보</h2></div></div><div class="field-grid"><label class="field"><span>과목명</span><input id="subject" placeholder="예: 공통수학2"></label><label class="field"><span>학년 / 학기</span><select id="term"><option>1학년 / 1학기</option><option selected>1학년 / 2학기</option><option>2학년 / 1학기</option><option>2학년 / 2학기</option><option>3학년 / 1학기</option><option>3학년 / 2학기</option></select></label></div></section>
-<section class="panel"><div class="section-head"><div><p class="step">02 / EXAM</p><h2>지필평가</h2></div><span class="unit">점수 · 0~100</span></div><div class="field-grid"><label class="field"><span>1차 지필</span><div class="input-unit"><input id="exam1" type="number" min="0" max="100" step=".01" placeholder="미입력"><em>점</em></div></label><label class="field"><span>2차 지필</span><div class="input-unit"><input id="exam2" type="number" min="0" max="100" step=".01" placeholder="미입력"><em>점</em></div></label></div><label class="field rate-field"><span>지필 반영 비율</span><div class="input-unit"><input id="examRate" type="number" min="0" max="100" step=".1" value="30"><em>%</em></div></label><p class="hint">입력한 지필 점수의 평균에 지필 반영 비율을 적용해.</p></section>
-<section class="panel"><div class="section-head"><div><p class="step">03 / PERFORMANCE</p><h2>수행평가</h2></div><span class="unit">최대 4개</span></div><div id="performance-list" class="performance-list"></div><p class="hint">사용하지 않는 수행평가는 비워 둬. 입력한 수행평가의 반영 비율만 합산해.</p></section>
-<section class="panel result-panel"><div class="section-head"><div><p class="step">04 / RESULT</p><h2>계산 결과</h2></div><span id="status" class="status">입력 대기</span></div><div class="result-main"><span>예상 원점수</span><strong id="result">--<small>점</small></strong></div><div class="bar"><span id="progress"></span></div><div class="result-details"><div><span>지필 반영 점수</span><strong id="exam-result">--</strong></div><div><span>수행 반영 점수</span><strong id="performance-result">--</strong></div><div><span>반영 비율 합계</span><strong id="rate-total">--</strong></div></div><p id="message" class="message">점수와 반영 비율을 입력하면 자동으로 계산돼.</p><button id="reset" class="reset-btn" type="button">초기화</button></section>
-<footer><span>원점수 계산기</span><span>간단하게, 정확하게.</span></footer></main><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#191715">
+  <title>원점수 계산기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="back" href="#" aria-label="뒤로">‹</a>
+      <div class="top-actions"><button class="icon-btn" id="export-btn" aria-label="내보내기">↗</button><button class="icon-btn" id="menu-btn" aria-label="메뉴">•••</button></div>
+    </header>
+    <h1>원점수 계산기 <span>(1)</span></h1>
+    <div class="database-toolbar">
+      <div class="database-name">원점수 계산기 <span>⌄</span></div>
+      <div class="toolbar-actions">
+        <button class="icon-btn" id="search-toggle" aria-label="검색">⌕</button>
+        <button class="icon-btn" id="sort-btn" aria-label="정렬">☷</button>
+        <button class="icon-btn" id="filter-btn" aria-label="필터">☷</button>
+        <button class="add-btn" id="add-subject">＋ <span>⌄</span></button>
+      </div>
+    </div>
+    <div class="search-wrap" id="search-wrap" hidden><input id="search" placeholder="과목 검색하기"></div>
+    <div class="board" id="board"></div>
+    <p class="footnote">과목 카드를 눌러 평가 점수와 성적 정보를 수정할 수 있어.</p>
+  </main>
+  <dialog id="editor">
+    <form method="dialog" id="editor-form">
+      <div class="modal-head"><div><p class="eyebrow">SUBJECT DETAILS</p><h2 id="modal-title">과목 수정</h2></div><button class="close-btn" value="cancel" aria-label="닫기">×</button></div>
+      <div class="edit-grid">
+        <label class="edit-field wide">과목명<input id="edit-name" required maxlength="24"></label>
+        <label class="edit-field">학년 / 학기<select id="edit-term"><option>1학년/1학기</option><option>1학년/2학기</option><option>2학년/1학기</option><option>2학년/2학기</option><option>3학년/1학기</option><option>3학년/2학기</option></select></label>
+        <label class="edit-field">1차 지필고사<input id="edit-exam1" type="number" min="0" max="100" step=".1"></label>
+        <label class="edit-field">2차 지필고사<input id="edit-exam2" type="number" min="0" max="100" step=".1"></label>
+        <label class="edit-field">수행평가 1<input id="edit-perf1" type="number" min="0" max="100" step=".1"></label>
+        <label class="edit-field">수행평가 2<input id="edit-perf2" type="number" min="0" max="100" step=".1"></label>
+        <label class="edit-field">수행평가 3<input id="edit-perf3" type="number" min="0" max="100" step=".1"></label>
+        <label class="edit-field">합계<input id="edit-total" type="number" step=".1"></label>
+        <label class="edit-field">원점수<input id="edit-raw" type="number" step=".1"></label>
+        <label class="edit-field">성취도<input id="edit-achievement" type="text" maxlength="3"></label>
+        <label class="edit-field">등급<input id="edit-grade" type="number" min="1" max="9"></label>
+        <label class="edit-field">석차<input id="edit-rank" type="number" min="0"></label>
+      </div>
+      <div class="modal-actions"><button type="button" class="delete-btn" id="delete-subject">과목 삭제</button><button class="save-btn" id="save-subject" value="save">저장</button></div>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
