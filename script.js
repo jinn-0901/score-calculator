@@ -36,7 +36,7 @@ const unitMap={"과학탐구실험1":"3단위","음악":"3단위","스포츠 문
 const seed=terms.flatMap(term=>(catalog[term]||[]).map((name,i)=>({id:term+"-"+i,term,name,unit:unitMap[name]||"5단위",exam1:"",exam2:"",perf1:"",perf2:"",perf3:"",perf4:"",weights:ratioMap[name]||{written:null,performance:[null,null,null,null]},students:"",rank:""})));
 let subjects=load(),editingId=null;
 function normalize(s){let w=s.weights;if(Array.isArray(w)){const r=ratioMap[s.name];w=r?{written:r.written,performance:r.performance.slice()}:{written:null,performance:[null,null,null,null]};}else if(!w||typeof w!=="object")w=ratioMap[s.name]||{written:null,performance:[null,null,null,null]};return {...s,unit:s.unit||unitMap[s.name]||"5단위",perf4:s.perf4??"",weights:{written:w.written??null,performance:[0,1,2,3].map(i=>w.performance?.[i]??null)}}}
-function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(saved)&&saved.length){const base=seed.map(s=>{const old=saved.find(x=>x.term===s.term&&x.name===s.name);return normalize(old?{...s,...old,weights:ratioMap[s.name]||old.weights}:s)});const extras=saved.filter(x=>!seed.some(s=>s.term===x.term&&s.name===x.name)&&!(x.term==="1학년/1학기"&&["체육1","정보"].includes(x.name))).map(normalize);return [...base,...extras]}const old=JSON.parse(localStorage.getItem("score-calculator-subjects-v2")||"null");if(Array.isArray(old)&&old.length)return [...seed.map(s=>normalize({...s,...(old.find(x=>x.term===s.term&&x.name===s.name)||{})})),...old.filter(x=>!seed.some(s=>s.term===x.term&&s.name===x.name)).map(normalize)];return seed.map(normalize)}catch{return seed.map(normalize)}}
+function load(){try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(saved)&&saved.length){const base=seed.map(s=>{const old=saved.find(x=>x.term===s.term&&x.name===s.name);return normalize(old?{...s,...old,weights:ratioMap[s.name]||old.weights}:s)});const extras=saved.filter(x=>!seed.some(s=>s.term===x.term&&s.name===x.name)&&!(x.term==="1학년/1학기"&&["체육1","정보"].includes(x.name))).map(normalize);return [...base,...extras]}const old=JSON.parse(localStorage.getItem("score-calculator-subjects-v2")||"null");if(Array.isArray(old)&&old.length)return [...seed.map(s=>normalize({...s,...(old.find(x=>x.term===s.term&&x.name===s.name)||{})})),...old.filter(x=>!seed.some(s=>s.term===x.term&&s.name===x.name)&&!(x.term==="1학년/1학기"&&["체육1","정보"].includes(x.name))).map(normalize)];return seed.map(normalize)}catch{return seed.map(normalize)}}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(subjects))}catch{alert("브라우저 저장 공간을 사용할 수 없어. JSON 백업을 이용해줘.")}}
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const n=v=>v===""||v===null||v===undefined?null:Number(v);
@@ -72,7 +72,7 @@ async function applyWeightConfig(){
   subjects=subjects.map(subject=>{
    const item=config[subject.term]?.[subject.name];
    if(!item)return subject;
-   return {...subject,unit:item.unit||subject.unit||unitMap[subject.name]||"5단위",weights:{written:item.written??null,performance:[0,1,2,3].map(i=>item.performance?.[i]??null)}};
+   return {...subject,weights:{written:item.written??null,performance:[0,1,2,3].map(i=>item.performance?.[i]??null)}};
   });
   persist();render();
  }catch(error){console.warn("반영 비율 관리 파일을 불러오지 못했어.",error)}
