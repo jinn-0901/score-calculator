@@ -86,16 +86,25 @@ document.querySelector("#export-btn").addEventListener("click",()=>{
 });
 async function applyWeightConfig(){
  try{
-  const response=await fetch("./weights.json?v=1",{cache:"no-store"});
-  if(!response.ok)throw new Error("weights.json load failed");
-  const config=await response.json();
+  const termFiles={
+   "1학년/1학기":"1학년-1학기",
+   "1학년/2학기":"1학년-2학기",
+   "2학년/1학기":"2학년-1학기",
+   "2학년/2학기":"2학년-2학기"
+  };
+  const entries=await Promise.all(Object.entries(termFiles).map(async ([term,file])=>{
+   const response=await fetch("./weights/"+encodeURIComponent(file)+".json?v=1",{cache:"no-store"});
+   if(!response.ok)throw new Error(file+" 설정 파일을 불러오지 못했어.");
+   return [term,(await response.json())[term]||{}];
+  }));
+  const config=Object.fromEntries(entries);
   subjects=subjects.map(subject=>{
    const item=config[subject.term]?.[subject.name];
    if(!item)return subject;
    return {...subject,students:subject.students|| (subject.term==="1학년/1학기"?90:subject.term==="1학년/2학기"?81:""),weights:{written:item.written??null,performance:[0,1,2,3].map(i=>item.performance?.[i]??null)}};
   });
   persist();render();
- }catch(error){console.warn("반영 비율 관리 파일을 불러오지 못했어.",error)}
+ }catch(error){console.warn("학기별 반영 비율 파일을 불러오지 못했어.",error)}
 }
 applyWeightConfig();
 render();
