@@ -176,9 +176,9 @@
     "음악 감상과 비평": {
       "written": null,
       "performance": [
-        null,
-        null,
-        null,
+        40,
+        30,
+        30,
         null
       ],
       "unit": "3단위"
