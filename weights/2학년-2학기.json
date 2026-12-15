@@ -1,0 +1,85 @@
+{
+  "_설명": "2학년/2학기 과목별 지필 및 수행평가 반영 비율(%) 설정 파일.",
+  "2학년/2학기": {
+    "미적분 I": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "영어 독해와 작문": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "스포츠 과학": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "unit": "3단위"
+    },
+    "기하": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "역학과 에너지": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "물질과 에너지": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "세포와 물질대사": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "일본어 회화": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "unit": "5단위"
+    }
+  }
+}
