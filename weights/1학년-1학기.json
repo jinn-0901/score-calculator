@@ -1,0 +1,95 @@
+{
+  "_설명": "1학년/1학기 과목별 지필 및 수행평가 반영 비율(%) 설정 파일.",
+  "1학년/1학기": {
+    "공통국어1": {
+      "written": 30,
+      "performance": [
+        20,
+        20,
+        null,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "공통영어1": {
+      "written": 30,
+      "performance": [
+        15,
+        15,
+        10,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "공통수학1": {
+      "written": 25,
+      "performance": [
+        20,
+        20,
+        10,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "통합사회1": {
+      "written": 30,
+      "performance": [
+        20,
+        20,
+        null,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "한국사1": {
+      "written": 30,
+      "performance": [
+        20,
+        20,
+        null,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "통합과학1": {
+      "written": 25,
+      "performance": [
+        20,
+        15,
+        15,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "과학탐구실험1": {
+      "written": null,
+      "performance": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "unit": "3단위"
+    },
+    "음악": {
+      "written": null,
+      "performance": [
+        40,
+        30,
+        30,
+        null
+      ],
+      "unit": "3단위"
+    },
+    "스포츠 문화": {
+      "written": 20,
+      "performance": [
+        30,
+        30,
+        20,
+        null
+      ],
+      "unit": "3단위"
+    }
+  }
+}
