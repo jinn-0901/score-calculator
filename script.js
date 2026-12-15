@@ -49,7 +49,16 @@ const achievementRanges={
  "통합과학1":[89,74,59,41,22],
  "과학탐구실험1":[80,60,40],
  "스포츠 문화":[80,60,0],
- "음악":[80,60,0]
+ "음악":[80,60,0],
+ "공통국어2":[84,69,54,39,22],
+ "공통수학2":[77,63,48,33,18],
+ "공통영어2":[82,64,47,29,13],
+ "한국사2":[90,80,70,60,40],
+ "통합사회2":[86,72,56,39,26],
+ "통합과학2":[89,74,59,41,22],
+ "과학탐구실험2":[80,60,40],
+ "체육1":[80,60,0],
+ "음악 감상과 비평":[80,60,0]
 };
 function calculate(s){const w=s.weights||{},pw=w.performance||[],written=n(w.written);let total=0,used=0;["exam1","exam2"].forEach(k=>{const v=n(s[k]);if(v!==null&&written!==null){total+=v*written/100;used+=written}});["perf1","perf2","perf3","perf4"].forEach((k,i)=>{const v=n(s[k]),p=n(pw[i]);if(v!==null&&p!==null){total+=v*p/100;used+=p}});const complete=used>0;const roundedTotal=complete?Math.round(total*10)/10:null;const raw=complete?Math.round(roundedTotal):null;const isThreeUnit=s.unit==="3단위";const bands=achievementRanges[s.name];const achievement=raw===null?"—":bands?(raw>=bands[0]?"A":raw>=bands[1]?"B":raw>=bands[2]?"C":bands.length>=5?(raw>=bands[3]?"D":raw>=bands[4]?"E":"I"):"C"):(isThreeUnit?(raw>=80?"A":raw>=60?"B":"C"):(raw>=90?"A":raw>=80?"B":raw>=70?"C":raw>=60?"D":raw>=40?"E":"I"));const students=n(s.students),rank=n(s.rank);let grade="—";if(!isThreeUnit&&students>0&&rank>0&&rank<=students){const pct=rank/students;grade=pct<=.10?1:pct<=.34?2:pct<=.66?3:pct<=.90?4:5}return {total:roundedTotal===null?"—":roundedTotal.toFixed(1),raw:raw===null?"—":raw,achievement,grade,used}}
 function prop(label,value,cls=""){return '<div class="property '+cls+'"><span class="property-label">'+label+'</span><span class="property-value">'+esc(value??"—")+'</span></div>'}
