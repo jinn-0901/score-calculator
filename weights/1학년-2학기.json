@@ -1,0 +1,105 @@
+{
+  "_설명": "1학년/2학기 과목별 지필 및 수행평가 반영 비율(%) 설정 파일.",
+  "1학년/2학기": {
+    "공통국어2": {
+      "written": 30,
+      "performance": [
+        20,
+        20,
+        null,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "공통영어2": {
+      "written": 30,
+      "performance": [
+        20,
+        20,
+        null,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "공통수학2": {
+      "written": 30,
+      "performance": [
+        20,
+        20,
+        null,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "통합사회2": {
+      "written": 30,
+      "performance": [
+        20,
+        20,
+        null,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "한국사2": {
+      "written": 30,
+      "performance": [
+        20,
+        20,
+        null,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "통합과학2": {
+      "written": 25,
+      "performance": [
+        20,
+        20,
+        10,
+        null
+      ],
+      "unit": "5단위"
+    },
+    "과학탐구실험2": {
+      "written": null,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "unit": "3단위"
+    },
+    "체육1": {
+      "written": 25,
+      "performance": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "unit": "3단위"
+    },
+    "음악 감상과 비평": {
+      "written": null,
+      "performance": [
+        40,
+        30,
+        30,
+        null
+      ],
+      "unit": "3단위"
+    },
+    "정보": {
+      "written": 60,
+      "performance": [
+        20,
+        20,
+        null,
+        null
+      ],
+      "unit": "5단위"
+    }
+  }
+}
